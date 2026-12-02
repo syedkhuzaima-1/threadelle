@@ -73,6 +73,8 @@ model CustomOrder {
   id                 String              @id @default(cuid())
   customerName       String
   customerEmail      String
+  customerId         String?
+  customer           Customer?           @relation(fields: [customerId], references: [id])
   customerPhone      String?
   itemType           ProductCategory
   description        String
@@ -96,6 +98,7 @@ model CustomOrder {
 model Order {
   id              String        @id @default(cuid())
   customerId      String?
+  customer        Customer?     @relation(fields: [customerId], references: [id])
   customerEmail   String
   customerName    String
   customerPhone   String?
@@ -123,7 +126,7 @@ model Order {
 }
 
 model OrderItem {
-  id                String  @id @default(cuid())
+  id                String   @id @default(cuid())
   productId         String
   productName       String
   productSlug       String
@@ -133,7 +136,8 @@ model OrderItem {
   totalPrice        Decimal @db.Decimal(10, 2)
   selectedOptions   Json?
   orderId           String
-  order             Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  order             Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product           Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
 
   @@index([orderId])
   @@index([productId])
@@ -153,6 +157,8 @@ model Customer {
   orders      Order[]
   customOrders CustomOrder[]
   reviews     Review[]
+
+  @@index([email])
 }
 
 model Address {
@@ -160,10 +166,10 @@ model Address {
   customerId  String
   customer    Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
   firstName   String
-  lastName    String
+  lastName   String
   company     String?
   address1    String
-  address2    String?
+  address2   String?
   city        String
   state       String
   postalCode  String
