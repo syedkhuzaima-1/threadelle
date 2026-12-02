@@ -1,0 +1,17 @@
+# Threadelle Robots.txt
+User-agent: *
+Allow: /
+
+# Disallow private/admin areas
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /account/
+Disallow: /api/
+Disallow: /_next/
+Disallow: /*.json$
+
+# Sitemap
+Sitemap: https://threadelle.com/sitemap.xml
+
+# Crawl-delay for polite crawling
+Crawl-delay: 10

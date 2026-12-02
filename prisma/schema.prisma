@@ -1,0 +1,269 @@
+// Threadelle Database Schema
+// This is the Prisma schema for the Threadelle crochet & knit boutique
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id                String            @id @default(cuid())
+  name              String
+  slug              String            @unique
+  description       String
+  shortDescription  String
+  price             Decimal           @db.Decimal(10, 2)
+  originalPrice     Decimal?          @db.Decimal(10, 2)
+  category          ProductCategory
+  tags              String[]
+  featured          Boolean           @default(false)
+  isCustomOrder     Boolean           @default(false)
+  inStock           Boolean           @default(true)
+  stockCount        Int               @default(0)
+  dimensions        Json
+  careInstructions  String[]
+  yarnDetails       Json
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  images            ProductImage[]
+  cartItems         CartItem[]
+  orderItems        OrderItem[]
+  reviews           Review[]
+
+  @@index([category])
+  @@index([featured])
+  @@index([slug])
+}
+
+model ProductImage {
+  id        String   @id @default(cuid())
+  url       String
+  alt       String
+  width     Int
+  height    Int
+  isPrimary Boolean  @default(false)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([productId])
+}
+
+model CartItem {
+  id            String   @id @default(cuid())
+  quantity      Int      @default(1)
+  selectedOptions Json?
+  sessionId     String
+  productId     String
+  product       Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([sessionId, productId])
+  @@index([sessionId])
+}
+
+model CustomOrder {
+  id                 String              @id @default(cuid())
+  customerName       String
+  customerEmail      String
+  customerPhone      String?
+  itemType           ProductCategory
+  description        String
+  inspirationImages  String[]
+  preferredColors    String[]
+  yarnPreferences    String?
+  sizeRequirements   String?
+  deadline           DateTime?
+  budgetRange        BudgetRange
+  status             CustomOrderStatus   @default(SUBMITTED)
+  estimatedPrice     Decimal?            @db.Decimal(10, 2)
+  finalPrice         Decimal?            @db.Decimal(10, 2)
+  notes              String?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  @@index([customerEmail])
+  @@index([status])
+}
+
+model Order {
+  id              String        @id @default(cuid())
+  customerId      String?
+  customerEmail   String
+  customerName    String
+  customerPhone   String?
+  shippingAddress Json
+  billingAddress  Json?
+  subtotal        Decimal       @db.Decimal(10, 2)
+  tax             Decimal       @db.Decimal(10, 2)
+  shipping        Decimal       @db.Decimal(10, 2)
+  discount        Decimal       @default(0) @db.Decimal(10, 2)
+  total           Decimal       @db.Decimal(10, 2)
+  status          OrderStatus   @default(PENDING)
+  paymentStatus   PaymentStatus @default(PENDING)
+  paymentMethod   String?
+  paymentId       String?
+  trackingNumber  String?
+  notes           String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  items           OrderItem[]
+
+  @@index([customerEmail])
+  @@index([status])
+  @@index([paymentStatus])
+}
+
+model OrderItem {
+  id                String  @id @default(cuid())
+  productId         String
+  productName       String
+  productSlug       String
+  productImage      String
+  quantity          Int
+  unitPrice         Decimal @db.Decimal(10, 2)
+  totalPrice        Decimal @db.Decimal(10, 2)
+  selectedOptions   Json?
+  orderId           String
+  order             Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+model Customer {
+  id          String    @id @default(cuid())
+  email       String    @unique
+  name        String
+  phone       String?
+  passwordHash String?
+  emailVerified DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  addresses   Address[]
+  orders      Order[]
+  customOrders CustomOrder[]
+  reviews     Review[]
+}
+
+model Address {
+  id          String   @id @default(cuid())
+  customerId  String
+  customer    Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  firstName   String
+  lastName    String
+  company     String?
+  address1    String
+  address2    String?
+  city        String
+  state       String
+  postalCode  String
+  country     String
+  phone       String?
+  isDefault   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([customerId])
+}
+
+model Review {
+  id          String   @id @default(cuid())
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  customerId  String
+  customer    Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  customerName String
+  rating      Int
+  title       String
+  content     String
+  images      String[]
+  verified    Boolean  @default(false)
+  helpful     Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([productId])
+  @@index([customerId])
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  source    String
+  verified  Boolean  @default(false)
+  unsubscribed Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+}
+
+model FAQ {
+  id        String   @id @default(cuid())
+  question  String
+  answer    String
+  category  String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum ProductCategory {
+  HATS
+  SCARVES
+  SWEATERS
+  BLANKETS
+  ACCESSORIES
+  HOME_DECOR
+  BABY
+  CUSTOM
+}
+
+enum BudgetRange {
+  UNDER_50
+  RANGE_50_100
+  RANGE_100_200
+  RANGE_200_350
+  RANGE_350_500
+  RANGE_500_PLUS
+}
+
+enum CustomOrderStatus {
+  SUBMITTED
+  REVIEWING
+  QUOTED
+  APPROVED
+  IN_PROGRESS
+  COMPLETED
+  SHIPPED
+  CANCELLED
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentStatus {
+  PENDING
+  AUTHORIZED
+  CAPTURED
+  REFUNDED
+  FAILED
+}

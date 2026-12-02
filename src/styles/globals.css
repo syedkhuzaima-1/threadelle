@@ -1,0 +1,452 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border-width: 0;
+    border-style: solid;
+    border-color: theme('colors.threadelle.accent.burgundy.200');
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    -moz-tab-size: 4;
+    tab-size: 4;
+  }
+
+  body {
+    @apply bg-threadelle-background font-body text-threadelle-text-warm-brown antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  /* Focus styles for accessibility */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-threadelle-terracotta-400 ring-offset-2 ring-offset-threadelle-background;
+  }
+
+  /* Selection styles */
+  ::selection {
+    @apply bg-threadelle-terracotta-200 text-threadelle-text-dark-brown;
+  }
+
+  ::-moz-selection {
+    @apply bg-threadelle-terracotta-200 text-threadelle-text-dark-brown;
+  }
+
+  /* Scrollbar styles */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-threadelle-background-secondary;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-threadelle-terracotta-300 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-threadelle-terracotta-400;
+  }
+
+  /* Remove default button styles */
+  button {
+    @apply bg-transparent border-none cursor-pointer font-inherit;
+  }
+
+  /* Remove default link styles */
+  a {
+    @apply text-inherit no-underline;
+  }
+
+  /* Image defaults */
+  img {
+    @apply max-w-full h-auto block;
+  }
+
+  /* Heading defaults */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-medium text-threadelle-text-dark-brown tracking-tight;
+  }
+
+  /* Text utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* Container */
+  .container-threadelle {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-12;
+  }
+
+  /* Button variants */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-body font-medium transition-all duration-200 ease-threadelle rounded-full px-6 py-3 text-body-lg focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-threadelle-terracotta-400 text-threadelle-text-off-white hover:bg-threadelle-terracotta-500 active:bg-threadelle-terracotta-600 focus-visible:ring-threadelle-terracotta-400 shadow-threadelle hover:shadow-threadelle-md;
+  }
+
+  .btn-secondary {
+    @apply btn bg-threadelle-background-tertiary text-threadelle-text-warm-brown border border-threadelle-terracotta-200 hover:bg-threadelle-terracotta-50 hover:border-threadelle-terracotta-300 active:bg-threadelle-terracotta-100 focus-visible:ring-threadelle-terracotta-400;
+  }
+
+  .btn-ghost {
+    @apply btn text-threadelle-text-warm-brown hover:bg-threadelle-terracotta-50 hover:text-threadelle-terracotta-600 active:bg-threadelle-terracotta-100 focus-visible:ring-threadelle-terracotta-400;
+  }
+
+  .btn-outline {
+    @apply btn border-2 border-threadelle-terracotta-400 text-threadelle-terracotta-600 hover:bg-threadelle-terracotta-50 active:bg-threadelle-terracotta-100 focus-visible:ring-threadelle-terracotta-400;
+  }
+
+  .btn-whatsapp {
+    @apply btn bg-[#25D366] text-white hover:bg-[#1EBE5A] active:bg-[#19A850] focus-visible:ring-[#25D366] shadow-threadelle hover:shadow-threadelle-md gap-2.5;
+  }
+
+  .btn-pill {
+    @apply btn rounded-full px-8;
+  }
+
+  .btn-sm {
+    @apply px-4 py-2 text-body-sm;
+  }
+
+  .btn-lg {
+    @apply px-10 py-4 text-body-lg;
+  }
+
+  .btn-xl {
+    @apply px-12 py-5 text-heading-sm;
+  }
+
+  /* Card variants */
+  .card {
+    @apply bg-white rounded-2xl shadow-threadelle overflow-hidden transition-all duration-300 ease-threadelle hover:shadow-threadelle-lg;
+  }
+
+  .card-elevated {
+    @apply card shadow-threadelle-lg hover:shadow-threadelle-xl;
+  }
+
+  .card-interactive {
+    @apply card cursor-pointer hover:-translate-y-1 hover:shadow-threadelle-xl;
+  }
+
+  .card-circular {
+    @apply aspect-square rounded-full overflow-hidden bg-threadelle-card shadow-threadelle transition-all duration-500 ease-threadelle hover:shadow-float;
+  }
+
+  .card-scalloped {
+    @apply relative overflow-hidden rounded-2xl before:absolute before:inset-0 before:bg-threadelle-card before:rounded-[1rem/2rem] before:content-[''] before:z-[-1];
+  }
+
+  /* Input variants */
+  .input {
+    @apply w-full rounded-lg border border-threadelle-terracotta-200 bg-white px-4 py-3 text-body text-threadelle-text-dark-brown placeholder:text-threadelle-text-muted transition-all duration-200 ease-threadelle focus:border-threadelle-terracotta-400 focus:ring-2 focus:ring-threadelle-terracotta-200 focus:outline-none disabled:bg-threadelle-background-tertiary disabled:cursor-not-allowed;
+  }
+
+  .input-error {
+    @apply input border-threadelle-accent-burgundy-400 focus:border-threadelle-accent-burgundy-500 focus:ring-threadelle-accent-burgundy-200;
+  }
+
+  .label {
+    @apply block text-body-sm font-medium text-threadelle-text-warm-brown mb-2;
+  }
+
+  .form-error {
+    @apply text-body-sm text-threadelle-accent-burgundy-600 mt-1.5 flex items-center gap-1;
+  }
+
+  /* Section */
+  .section {
+    @apply py-16 sm:py-24 lg:py-32 xl:py-40;
+  }
+
+  .section-sm {
+    @apply py-12 sm:py-16 lg:py-20;
+  }
+
+  .section-lg {
+    @apply py-24 sm:py-32 lg:py-40 xl:py-48;
+  }
+
+  /* Text gradients */
+  .text-gradient-primary {
+    @apply bg-gradient-to-r from-threadelle-terracotta-500 to-threadelle-terracotta-700 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-accent {
+    @apply bg-gradient-to-r from-threadelle-accent-burgundy-600 to-threadelle-accent-forest-green-600 bg-clip-text text-transparent;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-caption font-medium transition-colors duration-200;
+  }
+
+  .badge-primary {
+    @apply badge bg-threadelle-terracotta-100 text-threadelle-terracotta-800;
+  }
+
+  .badge-secondary {
+    @apply badge bg-threadelle-background-tertiary text-threadelle-text-muted;
+  }
+
+  .badge-accent {
+    @apply badge bg-threadelle-accent-mustard-100 text-threadelle-accent-mustard-800;
+  }
+
+  /* Divider */
+  .divider {
+    @apply w-full h-px bg-gradient-to-r from-transparent via-threadelle-terracotta-200 to-transparent;
+  }
+
+  .divider-vertical {
+    @apply h-full w-px bg-gradient-to-b from-transparent via-threadelle-terracotta-200 to-transparent;
+  }
+
+  /* Loading states */
+  .skeleton {
+    @apply animate-pulse bg-threadelle-terracotta-100 rounded;
+  }
+
+  .skeleton-text {
+    @apply skeleton h-4 w-full;
+  }
+
+  .skeleton-title {
+    @apply skeleton h-6 w-3/4;
+  }
+
+  .skeleton-card {
+    @apply skeleton aspect-square rounded-full;
+  }
+
+  /* Toast/Alert */
+  .alert {
+    @apply flex items-start gap-3 p-4 rounded-xl border;
+  }
+
+  .alert-success {
+    @apply alert bg-threadelle-accent-forest-green-50 border-threadelle-accent-forest-green-200 text-threadelle-accent-forest-green-800;
+  }
+
+  .alert-error {
+    @apply alert bg-threadelle-accent-burgundy-50 border-threadelle-accent-burgundy-200 text-threadelle-accent-burgundy-800;
+  }
+
+  .alert-warning {
+    @apply alert bg-threadelle-accent-mustard-50 border-threadelle-accent-mustard-200 text-threadelle-accent-mustard-800;
+  }
+
+  .alert-info {
+    @apply alert bg-threadelle-terracotta-50 border-threadelle-terracotta-200 text-threadelle-terracotta-800;
+  }
+
+  /* Tooltip */
+  .tooltip {
+    @apply absolute z-tooltip px-3 py-2 text-caption font-medium text-threadelle-text-off-white bg-threadelle-text-dark-brown rounded-lg shadow-threadelle-lg opacity-0 invisible transition-all duration-200 ease-threadelle pointer-events-none;
+  }
+
+  .tooltip-trigger:hover .tooltip,
+  .tooltip-trigger:focus .tooltip {
+    @apply opacity-100 visible;
+  }
+
+  /* Dropdown */
+  .dropdown {
+    @apply absolute z-dropdown mt-2 min-w-[180px] bg-white rounded-xl shadow-threadelle-xl border border-threadelle-terracotta-100 overflow-hidden animate-fade-in-up;
+  }
+
+  .dropdown-item {
+    @apply flex items-center gap-3 w-full px-4 py-3 text-body text-threadelle-text-warm-brown hover:bg-threadelle-terracotta-50 transition-colors duration-150;
+  }
+
+  /* Modal */
+  .modal-overlay {
+    @apply fixed inset-0 z-modal-backdrop bg-black/40 backdrop-blur-sm animate-fade-in;
+  }
+
+  .modal {
+    @apply fixed z-modal top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-lg bg-white rounded-2xl shadow-threadelle-xl p-6 animate-scale-in;
+  }
+
+  /* Image aspect ratios */
+  .aspect-square {
+    @apply aspect-[1/1];
+  }
+
+  .aspect-portrait {
+    @apply aspect-[3/4];
+  }
+
+  .aspect-landscape {
+    @apply aspect-[4/3];
+  }
+
+  .aspect-golden {
+    @apply aspect-[1.618/1];
+  }
+
+  /* Utility for crochet-inspired scalloped border */
+  .scalloped-border {
+    position: relative;
+  }
+
+  .scalloped-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    z-index: -1;
+    mask-image: radial-gradient(circle at 0 0, transparent 1rem, black 1rem),
+      radial-gradient(circle at 100% 0, transparent 1rem, black 1rem),
+      radial-gradient(circle at 0 100%, transparent 1rem, black 1rem),
+      radial-gradient(circle at 100% 100%, transparent 1rem, black 1rem);
+    mask-size: 2rem 2rem;
+    mask-repeat: repeat;
+    -webkit-mask-image: radial-gradient(circle at 0 0, transparent 1rem, black 1rem),
+      radial-gradient(circle at 100% 0, transparent 1rem, black 1rem),
+      radial-gradient(circle at 0 100%, transparent 1rem, black 1rem),
+      radial-gradient(circle at 100% 100%, transparent 1rem, black 1rem);
+    -webkit-mask-size: 2rem 2rem;
+    -webkit-mask-repeat: repeat;
+  }
+
+  /* Gentle float animation for decorative elements */
+  .float-gentle {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .float-gentle-delayed {
+    animation: float 6s ease-in-out 2s infinite;
+  }
+
+  .float-gentle-slow {
+    animation: float 8s ease-in-out infinite;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Print styles */
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Text clamp utilities */
+  .line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Gradient text */
+  .bg-clip-text {
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  /* Touch targets */
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px];
+  }
+
+  /* Visually hidden */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  /* Aspect ratio utilities */
+  .aspect-video {
+    aspect-ratio: 16 / 9;
+  }
+
+  .aspect-square {
+    aspect-ratio: 1 / 1;
+  }
+
+  /* Container queries ready */
+  @container (min-width: 320px) {
+    .container-query-sm\:block {
+      display: block;
+    }
+  }
+
+  @container (min-width: 768px) {
+    .container-query-md\:flex {
+      display: flex;
+    }
+  }
+}
+
+/* Font loading optimization */
+@font-face {
+  font-family: 'Playfair Display';
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/playfairdisplay/v30/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKdFvUDXbtY.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/dmsans/v18/rP2Hp2ywxg089UriCZOYEFs.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
