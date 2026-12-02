@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { ShoppingBag, MessageCircle, Sparkles } from 'lucide-react';
+import { ShoppingBag, MessageCircle, Sparkles, Scissors } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface HeroProps {

@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { Yarn, Heart, Leaf, Sparkles, Award } from 'lucide-react';
+import { PenTool, Heart, Leaf, Sparkles, Award } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface AboutSectionProps {

@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Heart, ShoppingBag, Truck, RotateCcw, Shield, Yarn, Scissors, Ruler, Check, ChevronRight, Minus, Plus } from 'lucide-react';
+import { Heart, ShoppingBag, Truck, RotateCcw, Shield, PenTool, Scissors, Ruler, Check, ChevronRight, Minus, Plus } from 'lucide-react';
 import { cn, formatPrice } from '@/lib/utils';
 import type { Product } from '@/types';
 
@@ -318,7 +318,7 @@ export default function ProductPage({ params }: ProductPageProps) {
                   <TrustIndicator icon={Truck} title="Free Shipping" description="On orders over $150" />
                   <TrustIndicator icon={RotateCcw} title="Easy Returns" description="30-day return policy" />
                   <TrustIndicator icon={Shield} title="Secure Checkout" description="100% secure payment" />
-                  <TrustIndicator icon={Yarn} title="Natural Fibers" description="Sustainably sourced" />
+                  <TrustIndicator icon={PenTool} title="Natural Fibers" description="Sustainably sourced" />
                 </div>
               </div>
             </motion.div>

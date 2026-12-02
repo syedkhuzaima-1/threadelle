@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { Yarn, Heart, Leaf, Sparkles, Award, Scissors, Ruler, Truck, RotateCcw, Shield, Calendar, Users, Star } from 'lucide-react';
+import { PenTool, Heart, Leaf, Sparkles, Award, Scissors, Ruler, Truck, RotateCcw, Shield, Calendar, Users, Star } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export function AboutPageContent() {

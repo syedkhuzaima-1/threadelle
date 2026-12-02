@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { MessageCircle, Sparkles, ArrowRight, Heart, Yarn, Scissors, Clock } from 'lucide-react';
+import { MessageCircle, Sparkles, ArrowRight, Heart, PenTool, Scissors, Clock } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface CustomOrdersCTAProps {

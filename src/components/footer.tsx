@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Instagram, MessageCircle, Mail, MapPin, Clock, ArrowRight, Heart, Yarn, Sparkles } from 'lucide-react';
+import { Instagram, MessageCircle, Mail, MapPin, Clock, ArrowRight, Heart, PenTool, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface FooterProps {

@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Mail, Phone, Scissors, Yarn, Calendar, Image as ImageIcon, Sparkles, Check, Loader2, ArrowRight, MessageCircle } from 'lucide-react';
+import { Mail, Phone, Scissors, PenTool, Calendar, Image as ImageIcon, Sparkles, Check, Loader2, ArrowRight, MessageCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const budgetRanges = [
@@ -347,7 +347,7 @@ ${data.customerPhone ? `Phone: ${data.customerPhone}` : ''}`;
                     )}
                   </FormField>
 
-                  <FormField label="Describe your vision" icon={Yarn} required error={errors.description?.message}>
+                  <FormField label="Describe your vision" icon={PenTool} required error={errors.description?.message}>
                     <textarea
                       {...register('description')}
                       rows={5}
@@ -375,7 +375,7 @@ ${data.customerPhone ? `Phone: ${data.customerPhone}` : ''}`;
                   </FormField>
 
                   <div className="grid sm:grid-cols-2 gap-6">
-                    <FormField label="Yarn Preferences (Optional)" icon={Yarn}>
+                    <FormField label="Yarn Preferences (Optional)" icon={PenTool}>
                       <textarea
                         {...register('yarnPreferences')}
                         rows={3}
