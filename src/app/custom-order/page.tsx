@@ -707,5 +707,3 @@ function SuccessState({ onWhatsAppClick }: { onWhatsAppClick: () => void }) {
     </motion.div>
   );
 }
-
-import { useState } from 'react';
